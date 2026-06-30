@@ -1,8 +1,7 @@
 from store import Store
 from basket import Basket
-from products.product import Product
 from products.product_factory import create_product
-
+from promotions.promotion_factory import create_promotion
 
 MENU = """
 Store Menu
@@ -15,14 +14,32 @@ Store Menu
 
 def main():
     """Initialize the shop with its products and start the menu."""
-    # setup initial stock of inventory
     best_buy = Store()
-    best_buy.add_product(create_product("standard", name="MacBook Air M2", price=1450, quantity=100))
-    best_buy.add_product(create_product("standard", name="MacBook Air M2", price=1450, quantity=100))
-    best_buy.add_product(create_product("standard", name="Bose QuietComfort Earbuds", price=250, quantity=500))
-    best_buy.add_product(create_product("standard", name="Google Pixel 7", price=500, quantity=250))
-    best_buy.add_product(create_product("nonstocked", name="Windows License", price=125))
-    best_buy.add_product(create_product("limited", name="Shipping", price=10, quantity=250, maximum=1))
+
+    # Setup promotions
+    second_half_price = create_promotion("second_half", title="Second Half price!")
+    third_one_free = create_promotion("third_one_free", title="Third One Free!")
+    thirty_percent = create_promotion("percent_discount", title="30% off!", percent=30)
+
+    # Setup initial stock of inventory
+    mac = create_product("standard", name="MacBook Air M2", price=1450, quantity=100)
+    best_buy.add_promotion(second_half_price, mac)
+    best_buy.add_product(mac)
+
+    bose = create_product("standard", name="Bose QuietComfort Earbuds", price=250, quantity=500)
+    best_buy.add_promotion(third_one_free, bose)
+    best_buy.add_product(bose)
+
+    pixel = create_product("standard", name="Google Pixel 7", price=500, quantity=250)
+    best_buy.add_product(pixel)
+
+    win = create_product("nonstocked", name="Windows License", price=125)
+    best_buy.add_promotion(thirty_percent, win)
+    best_buy.add_product(win)
+
+    shipping = create_product("limited", name="Shipping", price=10, quantity=250, maximum=1)
+    best_buy.add_product(shipping)
+
     start(best_buy)
 
 def start(store: Store):

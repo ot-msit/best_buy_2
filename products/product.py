@@ -1,15 +1,11 @@
 from abc import ABC, abstractmethod
+from promotions.promotion import Promotion
 
 class Product(ABC):
-    """Represents a store product with price, stock quantity and active state."""
+    """Represents a store product"""
 
     def __init__(self, name: str, price: float):
-        """
-        Initiator (constructor) method.
-        Creates the instance variables (active is set to True).
-        If something is invalid (empty name / negative price or quantity),
-        raises an exception.
-        """
+        """ Initiator (constructor) method. """
         if name == "":
             raise ValueError("Product should not be empty")
         self.name = name
@@ -17,6 +13,7 @@ class Product(ABC):
             raise ValueError("Price should not be negative!")
         self.price = price
         self.active = True
+        self.promotion = None
 
     def _set_quantity(self, quantity: int):
         """
@@ -58,6 +55,14 @@ class Product(ABC):
     def get_name(self) -> str:
         """Getter function for name."""
         return self.name
+
+    def set_promotion(self, promotion: Promotion):
+        """Setter function for promotion."""
+        self.promotion = promotion
+
+    def get_promotion(self) -> Promotion:
+        """Getter function for promotion."""
+        return self.promotion
 
     @abstractmethod
     def quantity_check(self, amount: int) -> bool:

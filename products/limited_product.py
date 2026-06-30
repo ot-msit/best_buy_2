@@ -3,6 +3,7 @@ from products.product import Product
 class LimitedProduct(Product):
 
     def __init__(self, name: str, price: float, quantity: int, maximum: int):
+        """ Initializes a LimitedProduct """
         super().__init__(name, price)
         self._activate()
         self._set_quantity(quantity)
@@ -10,25 +11,27 @@ class LimitedProduct(Product):
 
     def show(self):
         """Prints a string that represents the product"""
-        return f"{self.name}, Price: ${self.price}, Quantity: {self.quantity}, Maximum: {self._maximum}"
+        promotion = self.get_promotion()
+        promotion_text = promotion.get_title() if promotion else ""
+        return f"{self.name}, Price: ${self.price}, Quantity: {self.quantity}, Maximum: {self._maximum}{promotion_text}"
 
     def quantity_check(self, amount: int) -> bool:
-        if 0 < amount <= self.get_quantity() or amount > self._maximum:
+        """ Checks if amount is available """
+        if 0 < amount <= self.get_quantity() or amount < self._maximum:
             return True
         return False
 
     def buy(self, amount: int) -> float:
-        """
-        Buys a given quantity of the product.
-        Returns the total price (float) of the purchase.
-        Updates the quantity of the product.
-        In case of a problem (when? think about it), raises an Exception.
-        """
+        """ Buys a product, calculate price and promotion if set, updates quantity """
         if amount <= 0:
             raise ValueError("Quantity should not be negative or 0!")
         current_quantity = self.get_quantity()
         if amount > current_quantity or amount > self._maximum:
             raise ValueError("Amount not available!")
+        promotion = self.get_promotion()
+        if promotion:
+            total = promotion.apply_promotion(self._get_price(), amount)
+        else:
+            total = amount * self._get_price()
         self._set_quantity(current_quantity - amount)
-        total = amount * self._get_price()
         return total

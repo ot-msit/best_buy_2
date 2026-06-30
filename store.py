@@ -1,9 +1,8 @@
 from products.product import Product
+from promotions.promotion import Promotion
 
 class Store:
-    """
-    The Store class will contain one variable - a list of products that exist in the store.
-    """
+    """The store - handles products (add, remove, etc.) and promotions"""
 
     def __init__(self, products: list[Product] | None = None):
         """Constructor. Starts with the given product list or empty if none is given."""
@@ -40,6 +39,7 @@ class Store:
         print("---------------------------------------------")
 
     def find_product(self, product_answer: int) -> Product:
+        """Finds a product from the store."""
         for index, product in enumerate(self.get_all_products(), start=1):
             if product_answer == index:
                 return product
@@ -64,3 +64,7 @@ class Store:
         if product.quantity_check(product_amount_int):
             return product_amount_int
         raise ValueError("\nNot available in this quantity")
+
+    def add_promotion(self, promotion: Promotion, product: Product):
+        """Adds a promotion to a product."""
+        product.set_promotion(promotion)
