@@ -69,7 +69,7 @@ class Product(ABC):
         pass
 
     @abstractmethod
-    def show(self):
+    def __str__(self):
         """Prints a string that represents the product"""
         pass
 

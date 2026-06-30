@@ -35,7 +35,7 @@ class Store:
             print("No products available")
         else:
             for index, product in enumerate(self.get_all_products(), start=1):
-                print(f"{index}. {product.show()}")
+                print(f"{index}. {product}")
         print("---------------------------------------------")
 
     def find_product(self, product_answer: int) -> Product:
@@ -52,7 +52,7 @@ class Store:
         product_answer_int = int(product_answer)
         if not 0 < product_answer_int <= len(self.get_all_products()):
             raise ValueError("\nProduct not available")
-        return product_answer_int  # reduce by 1 for index (starts counting at 0)
+        return product_answer_int
 
     def product_amount_available(self, product_amount: str, product: Product) -> int:
         """Validate that the input is a number within the available quantity range."""

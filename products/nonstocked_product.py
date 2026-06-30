@@ -8,7 +8,7 @@ class NonStockedProduct(Product):
         self._activate()
         self.quantity = 0
 
-    def show(self):
+    def __str__(self):
         """Prints a string that represents the product"""
         promotion = self.get_promotion()
         promotion_text = promotion.get_title() if promotion else ""

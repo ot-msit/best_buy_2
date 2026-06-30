@@ -1,3 +1,4 @@
+from products.limited_product import LimitedProduct
 from products.product import Product
 
 
@@ -8,20 +9,22 @@ class Basket:
         """The basket constructor"""
         self.items = []
 
-    def add_item(self, item: Product):
+    def add_item(self, item: tuple[Product, int]):
         """Adds an item to the basket - checks if item is already in basket (limited products)"""
-        item_name = item.get_name()
-        if self.has_items():
-            for item in self.items:
-                if item.get_name() == item_name:
+        product, quantity = item
+        if self.has_items() and isinstance(product, LimitedProduct):
+            product_name = product.get_name()
+            for basket_item in self.items:
+                basket_product, basket_quantity = basket_item
+                if basket_product.get_name() == product_name:
                     raise ValueError("Item already exists")
         self.items.append(item)
 
-    def remove_item(self, item):
+    def remove_item(self, item: tuple[Product, int]):
         """Removes an item from the basket"""
         self.items.remove(item)
 
-    def has_items(self):
+    def has_items(self) -> bool:
         """Checks if the basket has any items"""
         return len(self.items) != 0
 

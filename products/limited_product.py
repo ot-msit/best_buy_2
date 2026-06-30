@@ -9,7 +9,7 @@ class LimitedProduct(Product):
         self._set_quantity(quantity)
         self._maximum = maximum
 
-    def show(self):
+    def __str__(self):
         """Prints a string that represents the product"""
         promotion = self.get_promotion()
         promotion_text = promotion.get_title() if promotion else ""
@@ -17,7 +17,7 @@ class LimitedProduct(Product):
 
     def quantity_check(self, amount: int) -> bool:
         """ Checks if amount is available """
-        if 0 < amount <= self.get_quantity() or amount < self._maximum:
+        if 0 < amount <= self.get_quantity() and amount <= self._maximum:
             return True
         return False
 

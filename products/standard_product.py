@@ -8,7 +8,7 @@ class StandardProduct(Product):
         self._activate()
         self._set_quantity(quantity)
 
-    def show(self):
+    def __str__(self):
         """Prints a string that represents the product"""
         promotion = self.get_promotion()
         promotion_text = promotion.get_title() if promotion else ""
