@@ -60,6 +60,10 @@ class Product(ABC):
         return self.name
 
     @abstractmethod
+    def quantity_check(self, amount: int) -> bool:
+        pass
+
+    @abstractmethod
     def show(self):
         """Prints a string that represents the product"""
         pass

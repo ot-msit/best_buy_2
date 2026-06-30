@@ -11,6 +11,11 @@ class StandardProduct(Product):
         """Prints a string that represents the product"""
         return f"{self.name}, Price: ${self.price}, Quantity: {self.quantity}"
 
+    def quantity_check(self, amount: int) -> bool:
+        if 0 < amount <= self.get_quantity():
+            return True
+        return False
+
     def buy(self, quantity: int) -> float:
         """
         Buys a given quantity of the product.

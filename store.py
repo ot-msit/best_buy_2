@@ -25,17 +25,42 @@ class Store:
 
     def get_all_products(self) -> list[Product]:
         """Returns all products in the store that are active."""
-        return [product for product in self.products if product.is_active()]
+        active_products = [product for product in self.products if product.is_active()]
+        sorted_products = sorted(active_products, key=lambda product: product.get_name())
+        return sorted_products
 
-    def order(self, shopping_list) -> float:
-        """
-        Gets a list of tuples, where each tuple has 2 items:
-        Product (Product class) and quantity (int).
-        Buys the products and returns the total price of the order.
-        """
-        total = 0.0
-        for product, quantity in shopping_list:
-            if product not in self.products:
-                raise ValueError(f"{product.get_name()} is not sold in this store")
-            total += product.buy(quantity)
-        return total
+    def show_product_list(self):
+        """show the product list with an index"""
+        print("---------------------------------------------")
+        if not self.products:
+            print("No products available")
+        else:
+            for index, product in enumerate(self.get_all_products(), start=1):
+                print(f"{index}. {product.show()}")
+        print("---------------------------------------------")
+
+    def find_product(self, product_answer: int) -> Product:
+        for index, product in enumerate(self.get_all_products(), start=1):
+            if product_answer == index:
+                return product
+        raise ValueError("Product not available!")
+
+    def product_in_store(self, product_answer: str) -> int:
+        """Validate that the input is a number within the available product range."""
+        if not product_answer.isdigit():
+            raise ValueError("\nPlease enter a number")
+        product_answer_int = int(product_answer)
+        if not 0 < product_answer_int <= len(self.get_all_products()):
+            raise ValueError("\nProduct not available")
+        return product_answer_int  # reduce by 1 for index (starts counting at 0)
+
+    def product_amount_available(self, product_amount: str, product: Product) -> int:
+        """Validate that the input is a number within the available quantity range."""
+        if not product_amount.isdigit():
+            raise ValueError("\nPlease enter a number")
+        product_amount_int = int(product_amount)
+        if not 0 < product_amount_int:
+            raise ValueError("Quantity should not be negative or 0!")
+        if product.quantity_check(product_amount_int):
+            return product_amount_int
+        raise ValueError("\nNot available in this quantity")
