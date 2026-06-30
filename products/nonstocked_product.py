@@ -5,6 +5,7 @@ class NonStockedProduct(Product):
     def __init__(self, name: str, price: float):
         super().__init__(name, price)
         self._activate()
+        self.quantity = 0
 
     def show(self):
         """Prints a string that represents the product"""
